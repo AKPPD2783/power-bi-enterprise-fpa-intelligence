@@ -33,8 +33,64 @@ The report identifies a **$124.8 million** forecast revenue shortfall against th
 Financial Amount =
 SUM(FactFinancials[Amount])
 
+### Total Revenue
+Total Revenue =
+CALCULATE(
+    [Financial Amount],
+    DimAccount[Account Category] = "Revenue"
+)
+
+### Cost of Goods Sold
+Cost of Goods Sold =
+-CALCULATE(
+    [Financial Amount],
+    DimAccount[Account Category] = "COGS"
+)
+
+### Gross Profit
+Gross Profit =
+[Total Revenue] - [Cost of Goods Sold]
+
+### Operating Expenses
+Operating Expenses =
+-CALCULATE(
+    [Financial Amount],
+    DimAccount[Account Category] = "Operating Expense"
+)
+
+### Gross Margin %
+Gross Margin % =
+DIVIDE([Gross Profit], [Total Revenue])
+
+### Budget Revenue
+Budget Revenue =
+CALCULATE(
+    [Total Revenue],
+    DimScenario[Scenario] = "Budget"
+)
+
+### Forecast Revenue
+Forecast Revenue =
+CALCULATE(
+    [Total Revenue],
+    DimScenario[Scenario] = "Forecast"
+)
+
+### Forecast Variance
+Revenue Forecast Variance =
+IF(
+    NOT ISBLANK([Budget Revenue]) &&
+    NOT ISBLANK([Forecast Revenue]),
+    [Forecast Revenue] - [Budget Revenue]
+)
 
 
+### Forecast Variance %
+Revenue Forecast Variance % =
+DIVIDE(
+    [Revenue Forecast Variance],
+    [Budget Revenue]
+)
 
 
 
