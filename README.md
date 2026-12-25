@@ -19,13 +19,19 @@ The report uses a consistent midnight-blue executive design, teal financial KPIs
 
 <img width="1920" height="2160" alt="Enterprise_FPA_Report_Previews" src="https://github.com/user-attachments/assets/c05e3546-b222-4cdc-97f1-501a651bc49b" />
 
+## Key Financial Insights
+<img width="685" height="692" alt="revenue-and-profit-comparison-chart" src="https://github.com/user-attachments/assets/6353243d-5c45-4693-bef4-b6487371f28d" />
 
+The report identifies a **$124.8 million** forecast revenue shortfall against the 2023 budget, partially offset by lower forecast operating expenses and cost of goods sold.
 
+## Semantic Model
 
+<img width="1883" height="971" alt="semantic-model" src="https://github.com/user-attachments/assets/aac7281a-8ceb-4066-9b6d-bb2450cf340d" />
 
-
-
-
+## Foundational DAX Calculations
+### Financial Amount
+Financial Amount =
+SUM(FactFinancials[Amount])
 
 
 
